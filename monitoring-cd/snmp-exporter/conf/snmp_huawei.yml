@@ -1,0 +1,294 @@
+# WARNING: This file was auto-generated using snmp_exporter generator, manual changes will be lost.
+auths:
+  public_v2:
+    community: snmp-password
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  huawei_airengine_9700:
+    walk:
+    - 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.5
+    - 1.3.6.1.4.1.2011.6.139.13.3.10.1.41
+    - 1.3.6.1.4.1.2011.6.139.13.3.10.1.42
+    - 1.3.6.1.4.1.2011.6.139.13.3.10.1.45
+    - 1.3.6.1.4.1.2011.6.139.13.3.10.1.49
+    - 1.3.6.1.4.1.2011.6.139.13.3.10.1.5
+    - 1.3.6.1.4.1.2011.6.139.13.3.10.1.57
+    - 1.3.6.1.4.1.2011.6.139.13.3.10.1.58
+    - 1.3.6.1.4.1.2011.6.139.13.3.3.1.18
+    - 1.3.6.1.4.1.2011.6.139.13.3.3.1.2
+    - 1.3.6.1.4.1.2011.6.139.13.3.3.1.4
+    - 1.3.6.1.4.1.2011.6.139.13.3.3.1.43
+    - 1.3.6.1.4.1.2011.6.139.13.3.3.1.44
+    - 1.3.6.1.4.1.2011.6.139.13.3.3.1.6
+    - 1.3.6.1.4.1.2011.6.139.13.3.3.1.83
+    - 1.3.6.1.4.1.2011.6.139.16.1.2.1.25
+    - 1.3.6.1.4.1.2011.6.139.16.1.2.1.29
+    - 1.3.6.1.4.1.2011.6.139.18.1.2.1.2
+    - 1.3.6.1.4.1.2011.6.139.18.1.2.1.25
+    - 1.3.6.1.4.1.2011.6.139.18.1.2.1.3
+    - 1.3.6.1.4.1.2011.6.139.18.1.2.1.35
+    - 1.3.6.1.4.1.2011.6.139.18.1.2.1.38
+    - 1.3.6.1.4.1.2011.6.139.18.1.2.1.42
+    - 1.3.6.1.4.1.2011.6.139.18.1.2.1.68
+    get:
+    - 1.3.6.1.2.1.1.3.0
+    - 1.3.6.1.4.1.2011.5.2.1.1.1.1.6
+    - 1.3.6.1.4.1.2011.5.2.1.14.1.1.0
+    - 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.11.9
+    - 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.7.9
+    - 1.3.6.1.4.1.2011.6.139.12.1.2.8.0
+    - 1.3.6.1.4.1.2011.6.139.12.1.2.9.0
+    metrics:
+    - name: sysUpTime
+      oid: 1.3.6.1.2.1.1.3
+      type: gauge
+      help: The time (in hundredths of a second) since the network management portion
+        of the system was last re-initialized. - 1.3.6.1.2.1.1.3
+    - name: hwAuthenSchemeName
+      oid: 1.3.6.1.4.1.2011.5.2.1.1.1.1
+      type: DisplayString
+      help: This object indicates the name of an authentication solution. - 1.3.6.1.4.1.2011.5.2.1.1.1.1
+      indexes:
+      - labelname: hwAuthenSchemeName
+        type: DisplayString
+    - name: hwTotalOnlineNum
+      oid: 1.3.6.1.4.1.2011.5.2.1.14.1.1
+      type: gauge
+      help: This object indicates the total number of online users. - 1.3.6.1.4.1.2011.5.2.1.14.1.1
+    - name: hwEntityTemperature
+      oid: 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.11
+      type: gauge
+      help: This object indicates the entity temperature - 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.11
+      indexes:
+      - labelname: entPhysicalIndex
+        type: gauge
+    - name: hwEntityCpuUsage
+      oid: 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.5
+      type: gauge
+      help: This object indicates the CPU usage of an entity - 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.5
+      indexes:
+      - labelname: entPhysicalIndex
+        type: gauge
+    - name: hwEntityMemUsage
+      oid: 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.7
+      type: gauge
+      help: This object indicates the memory usage of an entity, that is, the percentage
+        of the memory that has been used. - 1.3.6.1.4.1.2011.5.25.31.1.1.1.1.7
+      indexes:
+      - labelname: entPhysicalIndex
+        type: gauge
+    - name: hwWlanGlobalUpSpeed
+      oid: 1.3.6.1.4.1.2011.6.139.12.1.2.8
+      type: gauge
+      help: This object indicates the upstream rate of the system (uplink throughput).
+        - 1.3.6.1.4.1.2011.6.139.12.1.2.8
+    - name: hwWlanGlobalDownSpeed
+      oid: 1.3.6.1.4.1.2011.6.139.12.1.2.9
+      type: gauge
+      help: This object indicates the downstream rate of the system (downlink throughput).
+        - 1.3.6.1.4.1.2011.6.139.12.1.2.9
+    - name: hwWlanIDIndexedApMemoryUseRate
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.10.1.41
+      type: gauge
+      help: 'This object indicates the memory usage.Unit: %. - 1.3.6.1.4.1.2011.6.139.13.3.10.1.41'
+      indexes:
+      - labelname: hwWlanIDIndexedApId
+        type: gauge
+    - name: hwWlanIDIndexedApCpuUseRate
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.10.1.42
+      type: gauge
+      help: 'This object indicates the CPU usage.Unit: %. - 1.3.6.1.4.1.2011.6.139.13.3.10.1.42'
+      indexes:
+      - labelname: hwWlanIDIndexedApId
+        type: gauge
+    - name: hwWlanIDIndexedApOnlineUserNum
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.10.1.45
+      type: gauge
+      help: This object indicates the number of online users. - 1.3.6.1.4.1.2011.6.139.13.3.10.1.45
+      indexes:
+      - labelname: hwWlanIDIndexedApId
+        type: gauge
+    - name: hwWlanIDIndexedApStaOfflineRatio
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.10.1.49
+      type: gauge
+      help: This object indicates STA offline ratio of an AP. - 1.3.6.1.4.1.2011.6.139.13.3.10.1.49
+      indexes:
+      - labelname: hwWlanIDIndexedApId
+        type: gauge
+    - name: ap_name
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.10.1.5
+      type: DisplayString
+      help: This object indicates the AP name. - 1.3.6.1.4.1.2011.6.139.13.3.10.1.5
+      indexes:
+      - labelname: hwWlanIDIndexedApId
+        type: gauge
+    - name: hwWlanIDIndexedEthportUpRate
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.10.1.57
+      type: gauge
+      help: This object indicates the upstream rate of an Ethernet interface. - 1.3.6.1.4.1.2011.6.139.13.3.10.1.57
+      indexes:
+      - labelname: hwWlanIDIndexedApId
+        type: gauge
+    - name: hwWlanIDIndexedEthportDownRate
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.10.1.58
+      type: gauge
+      help: This object indicates the downstream rate of an Ethernet interface. -
+        1.3.6.1.4.1.2011.6.139.13.3.10.1.58
+      indexes:
+      - labelname: hwWlanIDIndexedApId
+        type: gauge
+    - name: hwWlanApRunTime
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.3.1.18
+      type: gauge
+      help: 'This object indicates the running time of an AP.Unit: tick. - 1.3.6.1.4.1.2011.6.139.13.3.3.1.18'
+      indexes:
+      - labelname: hwWlanApMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanApSn
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.3.1.2
+      type: DisplayString
+      help: This object indicates the sequence number (SN) of an AP. - 1.3.6.1.4.1.2011.6.139.13.3.3.1.2
+      indexes:
+      - labelname: hwWlanApMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanApName
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.3.1.4
+      type: DisplayString
+      help: This object indicates the AP name. - 1.3.6.1.4.1.2011.6.139.13.3.3.1.4
+      indexes:
+      - labelname: hwWlanApMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanApTemperature
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.3.1.43
+      type: gauge
+      help: This object indicates the operating temperature. - 1.3.6.1.4.1.2011.6.139.13.3.3.1.43
+      indexes:
+      - labelname: hwWlanApMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanApOnlineUserNum
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.3.1.44
+      type: gauge
+      help: This object indicates the number of online users. - 1.3.6.1.4.1.2011.6.139.13.3.3.1.44
+      indexes:
+      - labelname: hwWlanApMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanApRunState
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.3.1.6
+      type: gauge
+      help: This object indicates the AP state. - 1.3.6.1.4.1.2011.6.139.13.3.3.1.6
+      indexes:
+      - labelname: hwWlanApMac
+        type: PhysAddress48
+        fixed_size: 6
+      enum_values:
+        1: idle
+        2: autofind
+        3: typeNotMatch
+        4: fault
+        5: config
+        6: configFailed
+        7: download
+        8: normal
+        9: committing
+        10: commitFailed
+        11: standby
+        12: verMismatch
+        13: nameConflicted
+        14: invalid
+        15: countryCodeMismatch
+    - name: hwWlanApCpuTemperature
+      oid: 1.3.6.1.4.1.2011.6.139.13.3.3.1.83
+      type: gauge
+      help: This object indicates the CPU temperature. - 1.3.6.1.4.1.2011.6.139.13.3.3.1.83
+      indexes:
+      - labelname: hwWlanApMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanRadioChUtilizationRate
+      oid: 1.3.6.1.4.1.2011.6.139.16.1.2.1.25
+      type: gauge
+      help: This object indicates the channel usage on the radio. - 1.3.6.1.4.1.2011.6.139.16.1.2.1.25
+      indexes:
+      - labelname: hwWlanRadioInfoApMac
+        type: PhysAddress48
+        fixed_size: 6
+      - labelname: hwWlanRadioID
+        type: gauge
+    - name: hwWlanRadioChInterferenceRate
+      oid: 1.3.6.1.4.1.2011.6.139.16.1.2.1.29
+      type: gauge
+      help: This object indicates the interference rate. - 1.3.6.1.4.1.2011.6.139.16.1.2.1.29
+      indexes:
+      - labelname: hwWlanRadioInfoApMac
+        type: PhysAddress48
+        fixed_size: 6
+      - labelname: hwWlanRadioID
+        type: gauge
+    - name: hwWlanStaUsername
+      oid: 1.3.6.1.4.1.2011.6.139.18.1.2.1.2
+      type: DisplayString
+      help: This object indicates the user name. - 1.3.6.1.4.1.2011.6.139.18.1.2.1.2
+      indexes:
+      - labelname: hwWlanStaMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanStaIP
+      oid: 1.3.6.1.4.1.2011.6.139.18.1.2.1.25
+      type: InetAddressIPv4
+      help: This object indicates the connected user's IP address. - 1.3.6.1.4.1.2011.6.139.18.1.2.1.25
+      indexes:
+      - labelname: hwWlanStaMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanStaApMac
+      oid: 1.3.6.1.4.1.2011.6.139.18.1.2.1.3
+      type: PhysAddress48
+      help: This object indicates the MAC address of the AP connected to users. -
+        1.3.6.1.4.1.2011.6.139.18.1.2.1.3
+      indexes:
+      - labelname: hwWlanStaMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanStaWirelessRxRate
+      oid: 1.3.6.1.4.1.2011.6.139.18.1.2.1.35
+      type: gauge
+      help: This object indicates the upstream Committed Information Rate (CIR), in
+        bit/s. - 1.3.6.1.4.1.2011.6.139.18.1.2.1.35
+      indexes:
+      - labelname: hwWlanStaMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanStaWirelessTxRate
+      oid: 1.3.6.1.4.1.2011.6.139.18.1.2.1.38
+      type: gauge
+      help: This object indicates the downstream Committed Information Rate (CIR),
+        in bit/s. - 1.3.6.1.4.1.2011.6.139.18.1.2.1.38
+      indexes:
+      - labelname: hwWlanStaMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanStaRssi
+      oid: 1.3.6.1.4.1.2011.6.139.18.1.2.1.42
+      type: gauge
+      help: This object indicates the received signal strength indicator (RSSI) of
+        a STA. - 1.3.6.1.4.1.2011.6.139.18.1.2.1.42
+      indexes:
+      - labelname: hwWlanStaMac
+        type: PhysAddress48
+        fixed_size: 6
+    - name: hwWlanStaAccessSuccessRate
+      oid: 1.3.6.1.4.1.2011.6.139.18.1.2.1.68
+      type: gauge
+      help: This object indicates the access success rate of the station. - 1.3.6.1.4.1.2011.6.139.18.1.2.1.68
+      indexes:
+      - labelname: hwWlanStaMac
+        type: PhysAddress48
+        fixed_size: 6

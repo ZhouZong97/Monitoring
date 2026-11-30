@@ -1,0 +1,43 @@
+modules:
+  # 1. 这是之前的标准 HTTP 模块（保持不变，供内网和普通外网使用）
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: "ip4"  # <--- 加上这一行，强制优先走 IPv4
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      valid_status_codes: []  # 默认 2xx 系列算成功
+      method: GET
+
+  # 2. 新增：专门针对带有 Cloudflare 盾/被拦截也算正常的模块
+  http_cloudflare:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: "ip4"  # <--- 加上这一行，强制优先走 IPv4
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      method: GET
+      # 【核心优化】：把 Cloudflare 常用的拦截状态码（403, 503）加入白名单！
+      # 这样只要网站响应了这些状态码，probe_success 就会等于 1（绿色 UP）。
+      # 且不要加上面的 fail_if_body_matches_regexp 正则匹配了。
+      valid_status_codes: [200, 301, 302, 401, 403, 503]
+
+  # 3. 新增针对于有封禁情况的模块
+  http_2xx_fengjin:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: "ip4"
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      method: GET
+      # 👇 新增下面这两行，伪装成最新的 Chrome 浏览器
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+
+  # 4. 之前的 Ping 模块保持不变
+  icmp:
+    prober: icmp
+    timeout: 3s
+    icmp:
+      preferred_ip_protocol: "ip4"

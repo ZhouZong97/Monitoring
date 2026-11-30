@@ -1,0 +1,12 @@
+# ============================================================
+# 香港 Dell iDRAC 目标
+# ============================================================
+- targets:
+    - 172.16.56.xxx
+  labels:
+    module: idrac_frupci,idrac_hardware,idrac_power,idrac_storage,idrac_system
+    auth: idrac_auth
+    brand: "Dell"
+    role: "server"
+    region: "HongKong"
+    device_name: "HK-Dell-01"

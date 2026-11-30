@@ -1,0 +1,78 @@
+# ============================================================
+# Blackbox 连通性监控目标
+# ============================================================
+# 说明：
+# 1. 当前这个文件用于上海总部 Prometheus。
+# 2. 因为上海总部不做 agent，所以总部 Prometheus 直接做本地连通性探测。
+# 3. 当前 region 统一设置为 ShangHai。
+# 4. 后续 ChengDu / HongKong 做 agent 时，各自维护自己的 blackbox_targets.yml。
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 组别 1：普通外网网站
+# 要求必须返回 200 才算正常
+# ------------------------------------------------------------
+- targets:
+    - https://www.baidu.com/
+    - https://github.com/
+    - https://www.google.com/
+    - https://www.qq.com/
+    - https://mail.google.com/
+    - https://meet.google.com/
+  labels:
+    module: http_2xx
+    group: web_sites
+    region: ShangHai
+
+
+# ------------------------------------------------------------
+# 组别 2：受 Cloudflare 保护的网站
+# 遇到 403/503 也可能算正常，取决于 blackbox.yml 里的模块配置
+# ------------------------------------------------------------
+- targets:
+    - https://chatgpt.com/
+    - https://www.cloudflare.com/
+  labels:
+    module: http_cloudflare
+    group: web_sites
+    region: ShangHai
+
+
+# ------------------------------------------------------------
+# 组别 3：内部业务系统监控
+# ------------------------------------------------------------
+- targets:
+    - https://www.baidu.com/
+    - https://www.qq.com/
+    - https://www.163.com/
+    - https://www.sina.com.cn/
+    - https://www.jd.com/
+  labels:
+    module: http_2xx
+    group: 内部网站
+    region: ShangHai
+
+
+# ------------------------------------------------------------
+# 组别 4：长期监控可能会被 ban 的域名
+# 使用低频模块 http_2xx_fengjin
+# ------------------------------------------------------------
+- targets:
+    - https://gemini.google.com/
+  labels:
+    module: http_2xx_fengjin
+    group: web_sites
+    region: ShangHai
+
+
+# ------------------------------------------------------------
+# 组别 5：DNS Ping 监控
+# ------------------------------------------------------------
+- targets:
+    - 8.8.8.8
+    - 1.1.1.1
+  labels:
+    module: icmp
+    group: dns_servers
+    region: ShangHai

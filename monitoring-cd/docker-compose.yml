@@ -1,0 +1,84 @@
+services:
+  # ============================================================
+  # vmagent - 成都主 Agent / 中转代理
+  # ============================================================
+  vmagent:
+    image: victoriametrics/vmagent:latest
+    container_name: vmagent-cd-main
+    restart: always
+    ports:
+      - "8429:8429"
+    volumes:
+      - /Users/mac-user/monitoring/vmagent/conf:/etc/vmagent:ro
+      - /Users/mac-user/monitoring/vmagent/data:/vmagent-data
+    command:
+      - "-httpListenAddr=:8429"
+      - "-promscrape.config=/etc/vmagent/prometheus.yml"
+      - "-remoteWrite.url=http://172.16.29.244:8428/api/v1/write"
+      - "-remoteWrite.tmpDataPath=/vmagent-data"
+      - "-remoteWrite.label=relay=cd-main-wireless-snmp-relay-agent"
+      - "-promscrape.configCheckInterval=30s"
+      - "-remoteWrite.label=region=ChengDu"
+
+  # ============================================================
+  # blackbox-exporter - 当前设备无线外网探测
+  # 端口：9115
+  # ============================================================
+  blackbox-exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: blackbox-exporter
+    restart: always
+    ports:
+      - "9115:9115"
+    volumes:
+      - /Users/mac-user/monitoring/blackbox-exporter/conf/blackbox.yml:/etc/blackbox_exporter/blackbox.yml:ro
+    command:
+      - "--config.file=/etc/blackbox_exporter/blackbox.yml"
+      - "--web.listen-address=:9115"
+
+  # ============================================================
+  # snmp-exporter-dell - Dell iDRAC SNMP Exporter
+  # 端口：9116
+  # ============================================================
+  snmp-exporter-dell:
+    image: prom/snmp-exporter:latest
+    container_name: snmp-exporter-dell
+    restart: always
+    ports:
+      - "9116:9116"
+    volumes:
+      - /Users/mac-user/monitoring/snmp-exporter/conf/snmp_idrac.yml:/etc/snmp_exporter/snmp.yml:ro
+    command:
+      - "--config.file=/etc/snmp_exporter/snmp.yml"
+      - "--snmp.module-concurrency=3"
+      - "--web.listen-address=:9116"
+
+  # ============================================================
+  # snmp-exporter-huawei - Huawei AC/AP SNMP Exporter
+  # 端口：9117
+  # ============================================================
+  snmp-exporter-huawei:
+    image: prom/snmp-exporter:latest
+    container_name: snmp-exporter-huawei
+    restart: always
+    ports:
+      - "9117:9117"
+    volumes:
+      - /Users/mac-user/monitoring/snmp-exporter/conf/snmp_huawei.yml:/etc/snmp_exporter/snmp.yml:ro
+    command:
+      - "--config.file=/etc/snmp_exporter/snmp.yml"
+      - "--snmp.module-concurrency=3"
+      - "--web.listen-address=:9117"
+
+  # ============================================================
+  # node-exporter - Docker Desktop Linux 虚拟机指标
+  # 端口：9100
+  # ============================================================
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: always
+    ports:
+      - "9100:9100"
+    command:
+      - "--web.listen-address=:9100"

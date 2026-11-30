@@ -1,0 +1,3089 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 26,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "🔄 重置看板",
+      "tooltip": "点击后刷新，恢复默认状态",
+      "type": "link",
+      "url": "/d/ff9j29lkev9j4e/test-dev"
+    }
+  ],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 20,
+      "panels": [],
+      "title": "=== 1. AC 控制器核心状态 ===",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 60
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 0,
+        "y": 1
+      },
+      "id": 2,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto",
+        "text": {}
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "hwEntityCpuUsage{region=~\"$instance\", entPhysicalIndex=\"9\"}",
+          "legendFormat": "核心 CPU 使用率",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "AC 核心 CPU 使用率",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 6,
+        "y": 1
+      },
+      "id": 4,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "hwEntityMemUsage{region=~\"$instance\", entPhysicalIndex=\"9\"}",
+          "legendFormat": "核心内存使用率",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "AC 核心内存使用率",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 55
+              },
+              {
+                "color": "red",
+                "value": 75
+              }
+            ]
+          },
+          "unit": "celsius"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 12,
+        "y": 1
+      },
+      "id": 6,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "hwEntityTemperature{region=~\"$instance\", entPhysicalIndex=\"9\"}",
+          "legendFormat": "核心温度",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "AC 设备温度",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "fieldMinMax": false,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "dtdhms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 18,
+        "y": 1
+      },
+      "id": 8,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "sysUpTime{region=~\"$instance\"} / 100",
+          "instant": true,
+          "legendFormat": "运行时间",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "AC 启动运行时间",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "id": 36,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanGlobalUpSpeed{region=~\"$instance\"} * 1000",
+          "instant": false,
+          "legendFormat": "上传",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanGlobalDownSpeed{region=~\"$instance\"} * 1000",
+          "format": "time_series",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "下载",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "AC总流量",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 15
+      },
+      "id": 22,
+      "panels": [],
+      "title": "=== 2. 业务总览 ===",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 18,
+        "x": 0,
+        "y": 16
+      },
+      "id": 10,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "hwTotalOnlineNum{region=~\"$instance\"}",
+          "legendFormat": "全局在线人数",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "全局在线人数趋势",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 16
+      },
+      "id": 12,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value_and_name",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "hwTotalOnlineNum{region=~\"$instance\"}",
+          "legendFormat": "当前人数",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "实时在线人数",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 24
+      },
+      "id": 24,
+      "panels": [],
+      "title": "=== 3. AP 列表与 AP 性能===",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "运行状态 (8=Normal)"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 242
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "blue",
+                        "index": 0,
+                        "text": "空闲"
+                      },
+                      "4": {
+                        "color": "red",
+                        "index": 1,
+                        "text": "故障"
+                      },
+                      "8": {
+                        "color": "green",
+                        "index": 2,
+                        "text": "正常"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #E"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dtdhms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "温度"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 65
+                    },
+                    {
+                      "color": "red",
+                      "value": 70
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5G干扰率"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 60
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "2.4G干扰率"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 60
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 80
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5G信道利用率"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 70
+                    },
+                    {
+                      "color": "red",
+                      "value": 85
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AP 名称"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "查看该 AP 下的用户",
+                    "url": "/d/${__dashboard.uid}/${__dashboard.slug}?var-instance=${instance}&var-selected_ap_mac=${__data.fields[\"AP MAC地址\"]}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/.*/"
+            },
+            "properties": [
+              {
+                "id": "filterable"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 25
+      },
+      "id": 14,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "5G信道利用率"
+          }
+        ]
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "last_over_time(hwWlanApName{region=~\"$instance\"}[5m])",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "AP 名称",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "last_over_time(hwWlanApRunState{region=~\"$instance\"}[5m])",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "状态(8=正常)",
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "last_over_time(hwWlanApSn{region=~\"$instance\"}[5m])",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "SN 序列号",
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "last_over_time(hwWlanApOnlineUserNum{region=~\"$instance\"}[5m])",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "{{hwWlanApMac}}",
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanApRunTime{region=~\"$instance\"}",
+          "format": "table",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "{{hwWlanApMac}}",
+          "range": true,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanApCpuTemperature{region=~\"$instance\"}",
+          "format": "table",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanRadioChInterferenceRate{region=~\"$instance\", hwWlanRadioID=\"0\"}",
+          "format": "table",
+          "hide": true,
+          "instant": false,
+          "legendFormat": "{{2.4G干扰}}",
+          "range": true,
+          "refId": "G"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanRadioChInterferenceRate{region=~\"$instance\", hwWlanRadioID=\"1\"}",
+          "format": "table",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "{{5G干扰}}",
+          "range": true,
+          "refId": "H"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanRadioChInterferenceRate{region=~\"$instance\", hwWlanRadioID=\"2\"}",
+          "format": "table",
+          "hide": true,
+          "instant": false,
+          "interval": "",
+          "legendFormat": "{{备用5G干扰}}",
+          "range": true,
+          "refId": "I"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanRadioChUtilizationRate{region=~\"$instance\", hwWlanRadioID=\"0\"}",
+          "format": "table",
+          "hide": true,
+          "instant": false,
+          "legendFormat": "{{2.4G信道利用率}}",
+          "range": true,
+          "refId": "J"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanRadioChUtilizationRate{region=~\"$instance\", hwWlanRadioID=\"1\"}",
+          "format": "table",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "{{5G信道利用率}}",
+          "range": true,
+          "refId": "K"
+        }
+      ],
+      "title": "AP 基础信息列表 (名称/状态/SN)",
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "hwWlanRadioInfoApMac",
+            "renamePattern": "hwWlanApMac"
+          }
+        },
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "hwWlanApMac",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 10": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Time 6": true,
+              "Time 7": true,
+              "Time 8": true,
+              "Time 9": true,
+              "Value #A": true,
+              "Value #C": true,
+              "Value #D": false,
+              "__name__ 1": true,
+              "__name__ 10": true,
+              "__name__ 2": true,
+              "__name__ 3": true,
+              "__name__ 4": true,
+              "__name__ 5": true,
+              "__name__ 6": true,
+              "__name__ 7": true,
+              "__name__ 8": true,
+              "__name__ 9": true,
+              "brand 1": true,
+              "brand 2": true,
+              "brand 3": true,
+              "brand 4": true,
+              "brand 5": true,
+              "brand 6": true,
+              "brand 7": true,
+              "brand 8": true,
+              "device_name 1": true,
+              "device_name 10": true,
+              "device_name 2": true,
+              "device_name 3": true,
+              "device_name 4": true,
+              "device_name 5": true,
+              "device_name 6": true,
+              "device_name 7": true,
+              "device_name 8": true,
+              "device_name 9": true,
+              "hwWlanRadioID 1": true,
+              "hwWlanRadioID 2": true,
+              "hwWlanRadioID 3": true,
+              "hwWlanRadioID 4": true,
+              "instance 1": true,
+              "instance 10": true,
+              "instance 2": true,
+              "instance 3": true,
+              "instance 4": true,
+              "instance 5": true,
+              "instance 6": true,
+              "instance 7": true,
+              "instance 8": true,
+              "instance 9": true,
+              "job 1": true,
+              "job 10": true,
+              "job 2": true,
+              "job 3": true,
+              "job 4": true,
+              "job 5": true,
+              "job 6": true,
+              "job 7": true,
+              "job 8": true,
+              "job 9": true,
+              "monitor 1": true,
+              "monitor 2": true,
+              "monitor 3": true,
+              "monitor 4": true,
+              "monitor 5": true,
+              "monitor 6": true,
+              "monitor 7": true,
+              "monitor 8": true,
+              "region 1": true,
+              "region 10": true,
+              "region 2": true,
+              "region 3": true,
+              "region 4": true,
+              "region 5": true,
+              "region 6": true,
+              "region 7": true,
+              "region 8": true,
+              "region 9": true,
+              "relay 1": true,
+              "relay 2": true,
+              "relay 3": true,
+              "relay 4": true,
+              "relay 5": true,
+              "relay 6": true,
+              "relay 7": true,
+              "relay 8": true,
+              "role 1": true,
+              "role 2": true,
+              "role 3": true,
+              "role 4": true,
+              "role 5": true,
+              "role 6": true,
+              "role 7": true,
+              "role 8": true
+            },
+            "includeByName": {},
+            "indexByName": {
+              "Time 1": 11,
+              "Time 10": 70,
+              "Time 2": 16,
+              "Time 3": 20,
+              "Time 4": 31,
+              "Time 5": 37,
+              "Time 6": 43,
+              "Time 7": 49,
+              "Time 8": 56,
+              "Time 9": 63,
+              "Value #A": 15,
+              "Value #B": 1,
+              "Value #C": 24,
+              "Value #D": 3,
+              "Value #E": 9,
+              "Value #F": 4,
+              "Value #G": 5,
+              "Value #H": 7,
+              "Value #J": 6,
+              "Value #K": 8,
+              "__name__ 1": 12,
+              "__name__ 10": 71,
+              "__name__ 2": 17,
+              "__name__ 3": 21,
+              "__name__ 4": 32,
+              "__name__ 5": 38,
+              "__name__ 6": 44,
+              "__name__ 7": 50,
+              "__name__ 8": 57,
+              "__name__ 9": 64,
+              "device_name 1": 25,
+              "device_name 10": 72,
+              "device_name 2": 27,
+              "device_name 3": 29,
+              "device_name 4": 33,
+              "device_name 5": 39,
+              "device_name 6": 45,
+              "device_name 7": 51,
+              "device_name 8": 58,
+              "device_name 9": 65,
+              "hwWlanApMac": 2,
+              "hwWlanApName": 0,
+              "hwWlanApSn": 10,
+              "hwWlanRadioID 1": 52,
+              "hwWlanRadioID 2": 59,
+              "hwWlanRadioID 3": 66,
+              "hwWlanRadioID 4": 73,
+              "instance 1": 13,
+              "instance 10": 74,
+              "instance 2": 18,
+              "instance 3": 22,
+              "instance 4": 34,
+              "instance 5": 40,
+              "instance 6": 46,
+              "instance 7": 53,
+              "instance 8": 60,
+              "instance 9": 67,
+              "job 1": 14,
+              "job 10": 75,
+              "job 2": 19,
+              "job 3": 23,
+              "job 4": 35,
+              "job 5": 41,
+              "job 6": 47,
+              "job 7": 54,
+              "job 8": 61,
+              "job 9": 68,
+              "region 1": 26,
+              "region 10": 76,
+              "region 2": 28,
+              "region 3": 30,
+              "region 4": 36,
+              "region 5": 42,
+              "region 6": 48,
+              "region 7": 55,
+              "region 8": 62,
+              "region 9": 69
+            },
+            "renameByName": {
+              "Value #B": "运行状态 (8=Normal)",
+              "Value #D": "AP在线人数",
+              "Value #E": "启动时间",
+              "Value #F": "温度",
+              "Value #G": "2.4G干扰率",
+              "Value #H": "5G干扰率",
+              "Value #J": "2.4G信道利用率",
+              "Value #K": "5G信道利用率",
+              "hwWlanApMac": "AP MAC地址",
+              "hwWlanApName": "AP 名称",
+              "hwWlanApSn": "序列号",
+              "region 10": ""
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              },
+              {
+                "color": "yellow",
+                "value": -73
+              },
+              {
+                "color": "green",
+                "value": -60
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RSSI信号强度"
+            },
+            "properties": [
+              {
+                "id": "color"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "dBm"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "用户IP"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 116
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "用户名"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 132
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "用户MAC地址"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 151
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "下载速度"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "上传速度"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/.*/"
+            },
+            "properties": [
+              {
+                "id": "filterable"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 10,
+        "x": 0,
+        "y": 35
+      },
+      "id": 40,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 0,
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "RSSI信号强度"
+          }
+        ]
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaUsername{region=~\"$instance\"} * on(hwWlanStaMac) group_left() (hwWlanStaApMac{region=~\"$instance\", hwWlanStaApMac=~\"(?i)$selected_ap_mac\"})",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaIP{region=~\"$instance\"} * on(hwWlanStaMac) group_left() (hwWlanStaApMac{region=~\"$instance\", hwWlanStaApMac=~\"(?i)$selected_ap_mac\"})",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaRssi{region=~\"$instance\"} * on(hwWlanStaMac) group_left() (hwWlanStaApMac{region=~\"$instance\", hwWlanStaApMac=~\"(?i)$selected_ap_mac\"})",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaWirelessTxRate{region=~\"$instance\"} * on(hwWlanStaMac) group_left() (hwWlanStaApMac{region=~\"$instance\", hwWlanStaApMac=~\"(?i)$selected_ap_mac\"})",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaWirelessRxRate{region=~\"$instance\"} * on(hwWlanStaMac) group_left() (hwWlanStaApMac{region=~\"$instance\", hwWlanStaApMac=~\"(?i)$selected_ap_mac\"})",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "E"
+        }
+      ],
+      "title": "AP下用户-$selected_ap_name（点击上方AP才可显示）",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "hwWlanStaMac",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Value #A": true,
+              "Value #B": true,
+              "brand 1": true,
+              "brand 2": true,
+              "brand 3": true,
+              "brand 4": true,
+              "brand 5": true,
+              "device_name 1": true,
+              "device_name 2": true,
+              "device_name 3": true,
+              "device_name 4": true,
+              "device_name 5": true,
+              "hwWlanStaIP": false,
+              "instance 1": true,
+              "instance 2": true,
+              "instance 3": true,
+              "instance 4": true,
+              "instance 5": true,
+              "job 1": true,
+              "job 2": true,
+              "job 3": true,
+              "job 4": true,
+              "job 5": true,
+              "region 1": true,
+              "region 2": true,
+              "region 3": true,
+              "region 4": true,
+              "region 5": true,
+              "role 1": true,
+              "role 2": true,
+              "role 3": true,
+              "role 4": true,
+              "role 5": true
+            },
+            "includeByName": {},
+            "indexByName": {
+              "Time 1": 6,
+              "Time 2": 12,
+              "Time 3": 18,
+              "Time 4": 29,
+              "Time 5": 36,
+              "Value #A": 11,
+              "Value #B": 17,
+              "Value #C": 3,
+              "Value #D": 5,
+              "Value #E": 4,
+              "brand 1": 23,
+              "brand 2": 25,
+              "brand 3": 27,
+              "brand 4": 30,
+              "brand 5": 37,
+              "device_name 1": 7,
+              "device_name 2": 13,
+              "device_name 3": 19,
+              "device_name 4": 31,
+              "device_name 5": 38,
+              "hwWlanStaIP": 1,
+              "hwWlanStaMac": 2,
+              "hwWlanStaUsername": 0,
+              "instance 1": 8,
+              "instance 2": 14,
+              "instance 3": 20,
+              "instance 4": 32,
+              "instance 5": 39,
+              "job 1": 9,
+              "job 2": 15,
+              "job 3": 21,
+              "job 4": 33,
+              "job 5": 40,
+              "region 1": 10,
+              "region 2": 16,
+              "region 3": 22,
+              "region 4": 34,
+              "region 5": 41,
+              "role 1": 24,
+              "role 2": 26,
+              "role 3": 28,
+              "role 4": 35,
+              "role 5": 42
+            },
+            "renameByName": {
+              "Value #C": "RSSI信号强度",
+              "Value #D": "下载速度",
+              "Value #E": "上传速度",
+              "hwWlanStaIP": "用户IP",
+              "hwWlanStaMac": "用户MAC地址",
+              "hwWlanStaUsername": "用户名"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 14,
+        "x": 10,
+        "y": 35
+      },
+      "id": 38,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "sum by (ap_name, direction) (\n  label_replace(hwWlanIDIndexedEthportUpRate{region=~\"$instance\"}, \"direction\", \"上传\", \"__name__\", \".*\") \n  * 1000 \n  * on(hwWlanIDIndexedApId, region) group_left(ap_name) ap_name{region=~\"$instance\"}\n)\nor\nsum by (ap_name, direction) (\n  label_replace(hwWlanIDIndexedEthportDownRate{region=~\"$instance\"}, \"direction\", \"下载\", \"__name__\", \".*\") \n  * 1000 \n  * on(hwWlanIDIndexedApId, region) group_left(ap_name) ap_name{region=~\"$instance\"}\n)",
+          "instant": false,
+          "interval": "",
+          "legendFormat": "{{ap_name}} - {{direction}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "AP流量",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 14,
+        "x": 10,
+        "y": 40
+      },
+      "id": 16,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "(\n  label_replace(hwWlanIDIndexedApCpuUseRate{region=~\"$instance\"}, \"resource\", \"CPU\", \"__name__\", \".*\") \n  * on(hwWlanIDIndexedApId, region) group_left(ap_name) ap_name{region=~\"$instance\"}\n)\nor\n(\n  label_replace(hwWlanIDIndexedApMemoryUseRate{region=~\"$instance\"}, \"resource\", \"内存\", \"__name__\", \".*\") \n  * on(hwWlanIDIndexedApId, region) group_left(ap_name) ap_name{region=~\"$instance\"}\n)",
+          "legendFormat": "{{ap_name}} - {{resource}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "AP 资源使用 Top 5 (按 AP ID)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "fillOpacity": 100,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineWidth": 4,
+            "spanNulls": true
+          },
+          "decimals": 0,
+          "mappings": [
+            {
+              "options": {
+                "1": {
+                  "color": "blue",
+                  "index": 2,
+                  "text": "空闲"
+                },
+                "4": {
+                  "color": "red",
+                  "index": 1,
+                  "text": "离线"
+                },
+                "8": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "正常"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent"
+              },
+              {
+                "color": "blue",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 4
+              },
+              {
+                "color": "green",
+                "value": 8
+              }
+            ]
+          },
+          "unit": "string"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 46
+      },
+      "id": 39,
+      "options": {
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "width": 12
+        },
+        "mergeValues": true,
+        "rowHeight": 0.7,
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanApRunState{region=~\"$instance\"} * on(hwWlanApMac) group_left(hwWlanApName) hwWlanApName{region=~\"$instance\"}",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "{{hwWlanApName}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "AP在线情况",
+      "transformations": [
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "destinationType": "string",
+                "targetField": "Value"
+              }
+            ],
+            "fields": {}
+          }
+        }
+      ],
+      "type": "state-timeline"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 58
+      },
+      "id": 26,
+      "panels": [],
+      "title": "=== 4. 用户终端信息===",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              },
+              {
+                "color": "#EAB839",
+                "value": -73
+              },
+              {
+                "color": "green",
+                "value": -60
+              }
+            ]
+          },
+          "unit": "dBm"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "信号强度"
+            },
+            "properties": [
+              {
+                "id": "color"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "上传速度"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "custom.width"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "下载速度"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "User"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "追踪此用户轨迹",
+                    "url": "/d/${__dashboard.uid}/${__dashboard.slug}?${__all_variables}&var-user=${__data.fields[\"User\"]}&var-user_mac=${__data.fields[\"MAC\"]}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/.*/"
+            },
+            "properties": [
+              {
+                "id": "filterable"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 15,
+        "w": 10,
+        "x": 0,
+        "y": 59
+      },
+      "id": 35,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "信号强度"
+          }
+        ]
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaRssi{region=~\"$instance\"}",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "{{hwWlanStaMac}}",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaUsername{region=~\"$instance\"}",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "{{hwWlanStaUsername}}",
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaIP{region=~\"$instance\"}",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaWirelessTxRate{region=~\"$instance\"}",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "hwWlanStaWirelessRxRate{region=~\"$instance\"}",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "E"
+        }
+      ],
+      "title": "信号强度排行榜",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "hwWlanStaMac",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Value #A": false,
+              "Value #B": true,
+              "Value #C": true,
+              "__name__ 1": true,
+              "__name__ 2": true,
+              "__name__ 3": true,
+              "__name__ 4": true,
+              "__name__ 5": true,
+              "brand 1": true,
+              "brand 2": true,
+              "brand 3": true,
+              "brand 4": true,
+              "brand 5": true,
+              "device_name 1": true,
+              "device_name 2": true,
+              "device_name 3": true,
+              "device_name 4": true,
+              "device_name 5": true,
+              "instance 1": true,
+              "instance 2": true,
+              "instance 3": true,
+              "instance 4": true,
+              "instance 5": true,
+              "job 1": true,
+              "job 2": true,
+              "job 3": true,
+              "job 4": true,
+              "job 5": true,
+              "region 1": true,
+              "region 2": true,
+              "region 3": true,
+              "region 4": true,
+              "region 5": true,
+              "role 1": true,
+              "role 2": true,
+              "role 3": true,
+              "role 4": true,
+              "role 5": true
+            },
+            "includeByName": {},
+            "indexByName": {
+              "Time 1": 6,
+              "Time 2": 12,
+              "Time 3": 23,
+              "Time 4": 32,
+              "Time 5": 40,
+              "Value #A": 3,
+              "Value #B": 18,
+              "Value #C": 31,
+              "Value #D": 5,
+              "Value #E": 4,
+              "__name__ 1": 7,
+              "__name__ 2": 13,
+              "__name__ 3": 24,
+              "__name__ 4": 33,
+              "__name__ 5": 41,
+              "brand 1": 19,
+              "brand 2": 21,
+              "brand 3": 25,
+              "brand 4": 34,
+              "brand 5": 42,
+              "device_name 1": 8,
+              "device_name 2": 14,
+              "device_name 3": 26,
+              "device_name 4": 35,
+              "device_name 5": 43,
+              "hwWlanStaIP": 2,
+              "hwWlanStaMac": 1,
+              "hwWlanStaUsername": 0,
+              "instance 1": 9,
+              "instance 2": 15,
+              "instance 3": 27,
+              "instance 4": 36,
+              "instance 5": 44,
+              "job 1": 10,
+              "job 2": 16,
+              "job 3": 28,
+              "job 4": 37,
+              "job 5": 45,
+              "region 1": 11,
+              "region 2": 17,
+              "region 3": 29,
+              "region 4": 38,
+              "region 5": 46,
+              "role 1": 20,
+              "role 2": 22,
+              "role 3": 30,
+              "role 4": 39,
+              "role 5": 47
+            },
+            "renameByName": {
+              "Value #A": "信号强度",
+              "Value #D": "下载速度",
+              "Value #E": "上传速度",
+              "hwWlanStaIP": "IP地址",
+              "hwWlanStaMac": "MAC",
+              "hwWlanStaUsername": "User"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              },
+              {
+                "color": "#EAB839",
+                "value": -73
+              },
+              {
+                "color": "green",
+                "value": -60
+              }
+            ]
+          },
+          "unit": "dBm"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RSSI 信号强度"
+            },
+            "properties": [
+              {
+                "id": "color"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MAC 地址"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "",
+                    "url": "/d/${__dashboard.uid}/${__dashboard.slug}?${__all_variables}&var-exclude_mac=${__data.fields[\"MAC 地址\"]}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/.*/"
+            },
+            "properties": [
+              {
+                "id": "filterable"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 14,
+        "x": 10,
+        "y": 59
+      },
+      "id": 18,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "RSSI 信号强度"
+          }
+        ]
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "last_over_time(hwWlanStaUsername{region=~\"$instance\", hwWlanStaMac=~\"$user_mac\", hwWlanStaMac!~\"$exclude_mac\"}[5m])",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "用户名",
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "last_over_time(hwWlanStaIP{region=~\"$instance\", hwWlanStaMac=~\"$user_mac\", hwWlanStaMac!~\"$exclude_mac\"}[5m])",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "IP Address",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "last_over_time(hwWlanStaRssi{region=~\"$instance\", hwWlanStaMac=~\"$user_mac\", hwWlanStaMac!~\"$exclude_mac\"}[5m])",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "RSSI 信号",
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "last_over_time(hwWlanStaApMac{region=~\"$instance\", hwWlanStaMac=~\"$user_mac\", hwWlanStaMac!~\"$exclude_mac\"}[5m])\n* on(hwWlanStaApMac) group_left(hwWlanApName)\nlabel_replace(\n  max by (hwWlanApMac, hwWlanApName) (\n    last_over_time(hwWlanApName{region=~\"$instance\"}[5m])\n  ),\n  \"hwWlanStaApMac\", \"$1\", \"hwWlanApMac\", \"(.*)\"\n)",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "F"
+        }
+      ],
+      "title": "终端用户详情 (点击MAC地址蓝色链接清除)",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "hwWlanStaMac",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Time 6": true,
+              "Value #A": true,
+              "Value #B": false,
+              "Value #C": true,
+              "Value #D": true,
+              "Value #E": true,
+              "Value #F": true,
+              "__name__ 1": true,
+              "__name__ 2": true,
+              "__name__ 3": true,
+              "brand 1": true,
+              "brand 2": true,
+              "brand 3": true,
+              "brand 4": true,
+              "device_name 1": true,
+              "device_name 2": true,
+              "device_name 3": true,
+              "device_name 4": true,
+              "device_name 5": true,
+              "device_name 6": true,
+              "hwWlanStaApMac": false,
+              "instance 1": true,
+              "instance 2": true,
+              "instance 3": true,
+              "instance 4": true,
+              "instance 5": true,
+              "instance 6": true,
+              "job 1": true,
+              "job 2": true,
+              "job 3": true,
+              "job 4": true,
+              "job 5": true,
+              "job 6": true,
+              "region 1": true,
+              "region 2": true,
+              "region 3": true,
+              "region 4": true,
+              "region 5": true,
+              "region 6": true,
+              "role 1": true,
+              "role 2": true,
+              "role 3": true,
+              "role 4": true
+            },
+            "includeByName": {},
+            "indexByName": {
+              "Time 1": 6,
+              "Time 2": 11,
+              "Time 3": 16,
+              "Time 4": 20,
+              "Time 5": 24,
+              "Time 6": 28,
+              "Value #A": 15,
+              "Value #B": 3,
+              "Value #C": 23,
+              "Value #D": 10,
+              "Value #E": 27,
+              "Value #F": 31,
+              "__name__ 1": 7,
+              "__name__ 2": 12,
+              "__name__ 3": 17,
+              "device_name 1": 32,
+              "device_name 2": 34,
+              "device_name 3": 36,
+              "device_name 4": 38,
+              "device_name 5": 40,
+              "device_name 6": 42,
+              "hwWlanApName": 4,
+              "hwWlanStaApMac": 5,
+              "hwWlanStaIP": 1,
+              "hwWlanStaMac": 2,
+              "hwWlanStaUsername": 0,
+              "instance 1": 8,
+              "instance 2": 13,
+              "instance 3": 18,
+              "instance 4": 21,
+              "instance 5": 25,
+              "instance 6": 29,
+              "job 1": 9,
+              "job 2": 14,
+              "job 3": 19,
+              "job 4": 22,
+              "job 5": 26,
+              "job 6": 30,
+              "region 1": 33,
+              "region 2": 35,
+              "region 3": 37,
+              "region 4": 39,
+              "region 5": 41,
+              "region 6": 43
+            },
+            "renameByName": {
+              "Value #B": "RSSI 信号强度",
+              "hwWlanApName": "所属 AP 名称",
+              "hwWlanStaApMac": "所属AP (MAC)",
+              "hwWlanStaIP": "IP 地址",
+              "hwWlanStaMac": "MAC 地址",
+              "hwWlanStaRssi": "信号强度 (RSSI)",
+              "hwWlanStaUsername": "用户名",
+              "hwWlanStaWirelessRxRate": "下行流量 (bps)",
+              "hwWlanStaWirelessStatTxFrames": "上行流量 (bps)"
+            }
+          }
+        },
+        {
+          "disabled": true,
+          "id": "filterByValue",
+          "options": {
+            "filters": [
+              {
+                "config": {
+                  "id": "isNotNull",
+                  "options": {}
+                },
+                "fieldName": "RSSI 信号强度"
+              }
+            ],
+            "match": "any",
+            "type": "include"
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 10,
+        "y": 66
+      },
+      "id": 41,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanStaWirelessTxRate{region=~\"$instance\", hwWlanStaMac=~\"$user_mac\", hwWlanStaMac!~\"$exclude_mac\"}",
+          "instant": false,
+          "legendFormat": "{{hwWlanStaMac}} - 下载",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanStaWirelessRxRate{region=~\"$instance\", hwWlanStaMac=~\"$user_mac\", hwWlanStaMac!~\"$exclude_mac\"}",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "{{hwWlanStaMac}} - 上传",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "用户流量详情",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 74
+      },
+      "id": 34,
+      "panels": [],
+      "title": "=== 5. 用户AP轨迹 ===",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 75
+      },
+      "id": 42,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanStaRssi{region=~\"$instance\", hwWlanStaMac=~\"$user_mac\", hwWlanStaMac!~\"$exclude_mac\"}",
+          "instant": false,
+          "legendFormat": "{{hwWlanStaMac}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "信号强度时序图",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf8j9l08pcrnkd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 70,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineWidth": 0,
+            "spanNulls": false
+          },
+          "links": [],
+          "mappings": [
+            {
+              "options": {
+                "1": {
+                  "index": 0,
+                  "text": "已连接"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 83
+      },
+      "id": 33,
+      "options": {
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "mergeValues": true,
+        "rowHeight": 0.9,
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf8j9l08pcrnkd"
+          },
+          "editorMode": "code",
+          "expr": "hwWlanStaApMac{region=~\"$instance\", hwWlanStaMac=~\"$user_mac\", hwWlanStaMac!~\"$exclude_mac\"} \n* on(hwWlanStaApMac) group_left(hwWlanApName) \nlabel_replace(hwWlanApName{region=~\"$instance\"}, \"hwWlanStaApMac\", \"$1\", \"hwWlanApMac\", \"(.*)\")",
+          "instant": false,
+          "interval": "1m",
+          "legendFormat": "{{hwWlanApName}} ｜ {{hwWlanStaMac}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "用户漫游轨迹历史",
+      "type": "state-timeline"
+    }
+  ],
+  "preload": false,
+  "refresh": "auto",
+  "schemaVersion": 40,
+  "tags": [
+    "Test"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "ChengDu",
+          "value": "ChengDu"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "cf8j9l08pcrnkd"
+        },
+        "definition": "label_values(sysUpTime,region)",
+        "includeAll": false,
+        "label": "AC Device",
+        "name": "instance",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(sysUpTime,region)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "cf8j9l08pcrnkd"
+        },
+        "definition": "label_values(hwWlanStaUsername{region=\"$instance\"},hwWlanStaUsername)",
+        "includeAll": false,
+        "label": "User",
+        "multi": true,
+        "name": "user",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(hwWlanStaUsername{region=\"$instance\"},hwWlanStaUsername)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "cf8j9l08pcrnkd"
+        },
+        "definition": "label_values(hwWlanStaUsername{region=\"$instance\", hwWlanStaUsername=~\"$user\"},hwWlanStaMac)",
+        "includeAll": false,
+        "label": "UserMAC",
+        "multi": true,
+        "name": "user_mac",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(hwWlanStaUsername{region=\"$instance\", hwWlanStaUsername=~\"$user\"},hwWlanStaMac)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "hide": 2,
+        "label": "当前选中AP (清空看所有)",
+        "name": "selected_ap_mac",
+        "options": [
+          {
+            "selected": true,
+            "text": "",
+            "value": ""
+          }
+        ],
+        "query": "",
+        "type": "textbox"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "cf8j9l08pcrnkd"
+        },
+        "definition": "label_values(hwWlanApName{hwWlanApMac=\"$selected_ap_mac\"}, hwWlanApName)",
+        "hide": 2,
+        "includeAll": false,
+        "label": "选中的 AP名称",
+        "name": "selected_ap_name",
+        "options": [],
+        "query": {
+          "qryType": 5,
+          "query": "label_values(hwWlanApName{hwWlanApMac=\"$selected_ap_mac\"}, hwWlanApName)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": [],
+          "value": []
+        },
+        "label": "none",
+        "multi": true,
+        "name": "exclude_mac",
+        "options": [],
+        "query": "",
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "test-dev",
+  "uid": "ff9j29lkev9j4e",
+  "version": 212,
+  "weekStart": ""
+}

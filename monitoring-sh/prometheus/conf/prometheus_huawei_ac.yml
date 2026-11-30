@@ -1,0 +1,21 @@
+# ============================================================
+# Huawei AC / AP 无线监控目标
+# ============================================================
+# 说明：
+# 1. 地区命名统一使用：
+#    ShangHai / ChengDu / HongKong
+# 2. 当前阶段总部 Prometheus 可以先采集三地，用于验证。
+# 3. 后续 ChengDu / HongKong 上 agent 后，建议：
+#    - 总部 Prometheus 只保留 ShangHai
+#    - ChengDu AC 放到成都 agent
+#    - HongKong AC 放到香港 agent
+# ============================================================
+
+# 上海无线控制器
+- targets:
+    - 172.16.24.xxx
+  labels:
+    device_name: 'SH-AC-01'
+    region: 'ShangHai'
+    brand: 'Huawei'
+    role: 'AC'

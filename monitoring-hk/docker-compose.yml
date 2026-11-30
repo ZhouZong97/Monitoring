@@ -1,0 +1,102 @@
+services:
+  # ============================================================
+  # vmagent - 香港主 Agent / 中转代理
+  # ------------------------------------------------------------
+  # 当前这台设备的职责：
+  #   1. 本地采集无线 blackbox 探测
+  #   2. 本地采集 Huawei AC/AP SNMP
+  #   3. 本地采集 Dell iDRAC SNMP
+  #   4. 接收后续“有线探测设备”remote_write 过来的数据
+  #   5. 统一 remote_write 到总部 VictoriaMetrics
+  #
+  # 关键链路：
+  #   有线探测设备 vmagent
+  #      ↓ remote_write
+  #   当前无线主设备 vmagent:8429/api/v1/write
+  #      ↓ remote_write
+  #   总部 VictoriaMetrics:8428/api/v1/write
+  #
+  # 注意：
+  #   - 需要保证后续有线设备能访问当前设备的 8429 端口。
+  #   - 如果有防火墙，需要放行 TCP 8429。
+  # ============================================================
+  vmagent:
+    image: victoriametrics/vmagent:latest
+    container_name: vmagent-hk-main
+    restart: always
+    network_mode: host
+    volumes:
+      - /opt/monitoring/vmagent/conf:/etc/vmagent:ro
+      - /opt/monitoring/vmagent/data:/vmagent-data
+    command:
+      - "-promscrape.config=/etc/vmagent/prometheus.yml"
+      - "-remoteWrite.url=http://172.16.29.244:8428/api/v1/write"
+      - "-remoteWrite.tmpDataPath=/vmagent-data"
+      - "-remoteWrite.label=relay=hk-main-wireless-snmp-relay-agent"
+      - "-promscrape.configCheckInterval=30s"
+
+  # ============================================================
+  # blackbox-exporter - 当前设备无线外网探测
+  # ------------------------------------------------------------
+  # 端口：9115
+  # ============================================================
+  blackbox-exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: blackbox-exporter
+    restart: always
+    network_mode: host
+    volumes:
+      - /opt/monitoring/blackbox-exporter/conf/blackbox.yml:/etc/blackbox_exporter/blackbox.yml:ro
+    command:
+      - "--config.file=/etc/blackbox_exporter/blackbox.yml"
+      - "--web.listen-address=:9115"
+
+  # ============================================================
+  # snmp-exporter-dell - Dell iDRAC SNMP Exporter
+  # ------------------------------------------------------------
+  # 端口：9116
+  # ============================================================
+  snmp-exporter-dell:
+    image: prom/snmp-exporter:latest
+    container_name: snmp-exporter-dell
+    restart: always
+    network_mode: host
+    volumes:
+      - /opt/monitoring/snmp-exporter/conf/snmp_idrac.yml:/etc/snmp_exporter/snmp.yml:ro
+    command:
+      - "--config.file=/etc/snmp_exporter/snmp.yml"
+      - "--snmp.module-concurrency=3"
+      - "--web.listen-address=:9116"
+
+  # ============================================================
+  # snmp-exporter-huawei - Huawei AC/AP SNMP Exporter
+  # ------------------------------------------------------------
+  # 端口：9117
+  # ============================================================
+  snmp-exporter-huawei:
+    image: prom/snmp-exporter:latest
+    container_name: snmp-exporter-huawei
+    restart: always
+    network_mode: host
+    volumes:
+      - /opt/monitoring/snmp-exporter/conf/snmp_huawei.yml:/etc/snmp_exporter/snmp.yml:ro
+    command:
+      - "--config.file=/etc/snmp_exporter/snmp.yml"
+      - "--snmp.module-concurrency=3"
+      - "--web.listen-address=:9117"
+
+  # ============================================================
+  # node-exporter - 当前设备本机系统监控
+  # ------------------------------------------------------------
+  # 端口：9100
+  # ============================================================
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: always
+    network_mode: host
+    command:
+      - "--web.listen-address=:9100"
+      - "--path.rootfs=/host"
+    volumes:
+      - /:/host:ro,rslave

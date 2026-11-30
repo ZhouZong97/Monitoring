@@ -1,0 +1,75 @@
+modules:
+  # ============================================================
+  # 标准 HTTP 探测模块
+  # ------------------------------------------------------------
+  # 用途：
+  #   - 普通公网网站
+  #   - 内部 HTTP/HTTPS 网站
+  #
+  # 成功条件：
+  #   - valid_status_codes: [] 表示默认 2xx 成功
+  #
+  # 注意：
+  #   - preferred_ip_protocol: ip4 表示优先 IPv4
+  # ============================================================
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: "ip4"
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      valid_status_codes: []
+      method: GET
+
+  # ============================================================
+  # Cloudflare / 拦截页宽容模块
+  # ------------------------------------------------------------
+  # 用途：
+  #   - Cloudflare 保护的网站
+  #   - 被 WAF 拦截但能正常响应的网站
+  #
+  # 成功条件：
+  #   - 200 / 301 / 302 / 401 / 403 / 503 都算成功
+  #   - 适合“网站有响应即可认为链路正常”的场景
+  # ============================================================
+  http_cloudflare:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: "ip4"
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      method: GET
+      valid_status_codes: [200, 301, 302, 401, 403, 503]
+
+  # ============================================================
+  # 容易触发封禁的网站模块
+  # ------------------------------------------------------------
+  # 用途：
+  #   - Gemini 等可能对默认探测 UA 敏感的网站
+  #
+  # 说明：
+  #   - 添加 Chrome User-Agent，降低被误判为机器探测的概率
+  # ============================================================
+  http_2xx_fengjin:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: "ip4"
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      method: GET
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+  # ============================================================
+  # ICMP Ping 探测模块
+  # ------------------------------------------------------------
+  # 用途：
+  #   - DNS IP
+  #   - 网关
+  #   - 基础连通性探测
+  # ============================================================
+  icmp:
+    prober: icmp
+    timeout: 3s
+    icmp:
+      preferred_ip_protocol: "ip4"

@@ -1,0 +1,136 @@
+global:
+  # ============================================================
+  # 全局默认采集周期
+  # ============================================================
+  scrape_interval: 30s
+  scrape_timeout: 25s
+
+scrape_configs:
+  # ============================================================
+  # 1. vmagent 自身状态
+  # ------------------------------------------------------------
+  # vmagent 默认监听 8429。
+  # 同时这个 8429 端口也用于接收有线设备 remote_write。
+  # ============================================================
+  - job_name: "vmagent_cd_main"
+    scrape_interval: 30s
+    scrape_timeout: 10s
+    static_configs:
+      - targets:
+          - "127.0.0.1:8429"
+        labels:
+          region: "ChengDu"
+          role: "monitoring-agent"
+          agent: "cd-main-wireless-snmp-relay-agent"
+          device_name: "cd-Main-Agent"
+
+  # ============================================================
+  # 2. 当前设备 node-exporter
+  # ============================================================
+  - job_name: "node_exporter_cd_main"
+    scrape_interval: 30s
+    scrape_timeout: 10s
+    static_configs:
+      - targets:
+          - "node-exporter:9100"
+        labels:
+          region: "ChengDu"
+          role: "agent-server"
+          agent: "cd-main-wireless-snmp-relay-agent"
+          device_name: "cd-Main-Agent"
+
+  # ============================================================
+  # 3. 成都 Huawei AC/AP SNMP 监控
+  # ------------------------------------------------------------
+  # 通过本机 snmp-exporter-huawei:9117 采集。
+  # ============================================================
+  - job_name: "snmp_huawei_ac"
+    scrape_interval: 45s
+    scrape_timeout: 30s
+    metrics_path: /snmp
+    params:
+      module: [huawei_airengine_9700]
+      auth: [public_v2]
+    file_sd_configs:
+      - files:
+          - /etc/vmagent/cd_huawei_ac.yml
+    relabel_configs:
+      # file_sd target 作为真实 SNMP 目标
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      # instance 保留真实 AC IP
+      - source_labels: [__param_target]
+        target_label: instance
+
+      # 请求改写到本机 Huawei SNMP Exporter
+      - target_label: __address__
+        replacement: snmp-exporter-huawei:9117
+    metric_relabel_configs:
+      # 用户名统一转小写
+      - source_labels: [hwWlanStaUsername]
+        target_label: hwWlanStaUsername
+        regex: (.*)
+        replacement: $1
+        action: lowercase
+
+
+  # ============================================================
+  # 5. 当前设备无线外网 - 高频探测
+  # ------------------------------------------------------------
+  # 过滤：
+  #   net_type=wireless
+  #   probe_freq=fast
+  # ============================================================
+  - job_name: "blackbox_cd_wireless_fast"
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    metrics_path: /probe
+    file_sd_configs:
+      - files:
+          - /etc/vmagent/cd_blackbox_targets.yml
+    relabel_configs:
+      - source_labels: [net_type]
+        regex: wireless
+        action: keep
+      - source_labels: [probe_freq]
+        regex: fast
+        action: keep
+      - source_labels: [module]
+        target_label: __param_module
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  # ============================================================
+  # 6. 当前设备无线外网 - 低频探测
+  # ------------------------------------------------------------
+  # 过滤：
+  #   net_type=wireless
+  #   probe_freq=slow
+  # ============================================================
+  - job_name: "blackbox_cd_wireless_slow"
+    scrape_interval: 300s
+    scrape_timeout: 60s
+    metrics_path: /probe
+    file_sd_configs:
+      - files:
+          - /etc/vmagent/cd_blackbox_targets.yml
+    relabel_configs:
+      - source_labels: [net_type]
+        regex: wireless
+        action: keep
+      - source_labels: [probe_freq]
+        regex: slow
+        action: keep
+      - source_labels: [module]
+        target_label: __param_module
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115

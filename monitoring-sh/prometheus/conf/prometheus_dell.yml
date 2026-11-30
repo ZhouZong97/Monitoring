@@ -1,0 +1,8 @@
+- labels:
+    module: idrac_frupci,idrac_hardware,idrac_power,idrac_storage,idrac_system
+    auth: idrac_auth
+    brand: Dell
+    role: server
+    region: ShangHai
+  targets:
+    - 172.16.40.xx

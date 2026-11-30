@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Backup & temp files
+*.bak
+*.tmp
+
+# Runtime data directories (keep .gitkeep)
+monitoring-sh/prometheus/data/*
+!monitoring-sh/prometheus/data/.gitkeep
+monitoring-sh/victoria-metrics/data/*
+!monitoring-sh/victoria-metrics/data/.gitkeep
+monitoring-hk/vmagent/data/*
+!monitoring-hk/vmagent/data/.gitkeep
+monitoring-cd/vmagent/data/*
+!monitoring-cd/vmagent/data/.gitkeep

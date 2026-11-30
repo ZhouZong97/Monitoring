@@ -1,0 +1,187 @@
+services:
+  # ============================================================
+  # VictoriaMetrics
+  # ------------------------------------------------------------
+  # 作用：
+  # 1. 作为新的长期时序数据库
+  # 2. 接收 Prometheus remote_write 写入
+  # 3. 后续 Grafana 可以把数据源切到它
+  #
+  # 访问地址：
+  # http://服务器IP:8428
+  # http://服务器IP:8428/vmui
+  # ============================================================
+  victoria-metrics:
+    image: victoriametrics/victoria-metrics:latest
+    container_name: victoria-metrics
+    restart: always
+
+    # 使用 host 网络：
+    # 好处是 Prometheus、exporter、VM 都可以直接用 127.0.0.1 互相访问
+    # 也最大程度兼容你原来的 systemd 裸机部署方式
+    network_mode: host
+
+    volumes:
+      # VictoriaMetrics 数据目录
+      # 所有 VM 数据都放在 /opt/monitoring 下
+      - /opt/monitoring/victoria-metrics/data:/victoria-metrics-data
+
+    command:
+      # VM 数据存储路径
+      - "-storageDataPath=/victoria-metrics-data"
+
+      # 数据保留时间，单位是“月”
+      # 6 = 保留 6 个月；如果你想保留一年，可以改成 12
+      - "-retentionPeriod=6"
+
+      # VM HTTP 监听端口
+      - "-httpListenAddr=:8428"
+
+
+  # ============================================================
+  # SNMP Exporter idrac
+  # ------------------------------------------------------------
+  # 作用：
+  # Prometheus 通过它采集 SNMP 设备：
+  # - Dell iDRAC
+  #
+  # 访问地址：
+  # http://服务器IP:9116
+  # ============================================================
+  snmp-exporter_idrac:
+    image: prom/snmp-exporter:latest
+    container_name: snmp-exporter_idrac
+    restart: always
+    network_mode: host
+
+    volumes:
+      # SNMP Exporter 配置文件
+      # 注意：你的 snmp.yml 必须包含：
+      # - idrac_auth
+      # - idrac_frupci / idrac_hardware / idrac_power / idrac_storage / idrac_system
+      - /opt/monitoring/snmp-exporter/conf/snmp_idrac.yml:/etc/snmp_exporter/snmp.yml:ro
+
+    command:
+      - "--config.file=/etc/snmp_exporter/snmp.yml"
+      - "--web.listen-address=:9116"
+
+
+  # ============================================================
+  # SNMP Exporter SNMP
+  # ------------------------------------------------------------
+  # 作用：
+  # Prometheus 通过它采集 SNMP 设备：
+  # - Huawei AC/AP
+  # - 后续网络设备
+  #
+  # 访问地址：
+  # http://服务器IP:9117
+  # ============================================================
+  snmp-exporter_huawei:
+    image: prom/snmp-exporter:latest
+    container_name: snmp-exporter_huawei
+    restart: always
+    network_mode: host
+
+    volumes:
+      # SNMP Exporter 配置文件
+      # 注意：你的 snmp.yml 必须包含：
+      # - huawei_airengine_9700
+      # - public_v2
+      - /opt/monitoring/snmp-exporter/conf/snmp_huawei.yml:/etc/snmp_exporter/snmp.yml:ro
+
+    command:
+      - "--config.file=/etc/snmp_exporter/snmp.yml"
+      - "--web.listen-address=:9117"
+
+
+  # ============================================================
+  # Blackbox Exporter
+  # ------------------------------------------------------------
+  # 作用：
+  # 做 HTTP / ICMP / Cloudflare 网站连通性探测
+  #
+  # 访问地址：
+  # http://服务器IP:9115
+  # ============================================================
+  blackbox-exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: blackbox-exporter
+    restart: always
+    network_mode: host
+
+    volumes:
+      # Blackbox Exporter 配置文件
+      # 注意：你的 blackbox.yml 必须包含：
+      # - http_2xx
+      # - icmp
+      # - http_cloudflare
+      # - http_2xx_fengjin
+      - /opt/monitoring/blackbox-exporter/conf/blackbox.yml:/etc/blackbox_exporter/blackbox.yml:ro
+
+    command:
+      - "--config.file=/etc/blackbox_exporter/blackbox.yml"
+      - "--web.listen-address=:9115"
+
+
+  # ============================================================
+  # Prometheus
+  # ------------------------------------------------------------
+  # 作用：
+  # 1. 继续负责 scrape 采集
+  # 2. 本地 TSDB 只保留短期数据，用于排错和回滚
+  # 3. 通过 remote_write 把数据写入 VictoriaMetrics
+  #
+  # 访问地址：
+  # http://服务器IP:9090
+  # ============================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: always
+    network_mode: host
+
+    depends_on:
+      - victoria-metrics
+      - blackbox-exporter
+      - snmp-exporter_idrac
+      - snmp-exporter_huawei
+
+    volumes:
+      # Prometheus 配置文件目录
+      # 包含：
+      # - prometheus.yml
+      # - prometheus_dell.yml
+      # - prometheus_huawei_ac.yml
+      # - blackbox_targets.yml
+      - /opt/monitoring/prometheus/conf:/etc/prometheus/conf:ro
+
+      # Prometheus 本地 TSDB 数据目录
+      # 所有 Prometheus 本地数据都放在 /opt/monitoring 下
+      - /opt/monitoring/prometheus/data:/prometheus
+
+    command:
+      # 主配置文件
+      - "--config.file=/etc/prometheus/conf/prometheus.yml"
+
+      # 监听端口
+      - "--web.listen-address=:9090"
+
+      # 本地 TSDB 路径
+      - "--storage.tsdb.path=/prometheus"
+
+      # 本地 Prometheus 只保留短期数据即可
+      # 长期数据由 VictoriaMetrics 保存
+      - "--storage.tsdb.retention.time=15d"
+
+      # 限制本地 Prometheus 最大磁盘占用
+      # 你也可以根据磁盘大小改成 50GB / 80GB
+      - "--storage.tsdb.retention.size=40GB"
+
+      # 支持热重载：
+      # curl -XPOST http://127.0.0.1:9090/-/reload
+      - "--web.enable-lifecycle"
+
+      # 支持 snapshot API
+      # 后续如果要做 Prometheus 历史数据迁移会用到
+      - "--web.enable-admin-api"

@@ -1,0 +1,320 @@
+# ============================================================
+# Prometheus 全局配置
+# ============================================================
+global:
+  # 默认采集间隔
+  scrape_interval: 15s
+
+  # 规则计算间隔
+  evaluation_interval: 15s
+
+  # 给总部 Prometheus 自身加固定标签
+  # 注意：这个标签会出现在 Prometheus 自身产生/remote_write 的数据里
+  # 不建议在这里加 region，避免和不同 target 自己的 region 混淆
+  external_labels:
+    monitor: "ShangHai-Prometheus"
+
+
+# ============================================================
+# remote_write 到 VictoriaMetrics
+# ------------------------------------------------------------
+# Prometheus 采集到的数据会同步写入 VM。
+# 由于 docker-compose 使用 host 网络，所以这里可以写 127.0.0.1。
+# ============================================================
+remote_write:
+  - url: "http://127.0.0.1:8428/api/v1/write"
+
+    queue_config:
+      # remote_write 队列容量
+      # VM 短暂不可用时，Prometheus 可以先缓冲一部分
+      capacity: 10000
+
+      # 每次发送的最大样本数
+      max_samples_per_send: 5000
+
+      # 最长等待多久打包发送一次
+      batch_send_deadline: 5s
+
+      # 最小并发发送分片
+      min_shards: 1
+
+      # 最大并发发送分片
+      max_shards: 10
+
+
+# ============================================================
+# Alertmanager 配置
+# 目前保持为空，不影响采集
+# ============================================================
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - 127.0.0.1:9093
+
+
+# ============================================================
+# 规则文件
+# 目前未启用
+# ============================================================
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+
+# ============================================================
+# 采集任务
+# ============================================================
+scrape_configs:
+
+  # ------------------------------------------------------------
+  # Prometheus 自身监控
+  # ------------------------------------------------------------
+  - job_name: "prometheus"
+    static_configs:
+      - targets:
+          - "127.0.0.1:9090"
+        labels:
+          app: "prometheus"
+          role: "monitoring"
+          region: "ShangHai"
+
+
+  # ------------------------------------------------------------
+  # Dell iDRAC 服务器硬件监控
+  # ------------------------------------------------------------
+  # 说明：
+  # 1. 目标在 prometheus_dell.yml
+  # 2. 你原来的文件里有 region: HK / SH
+  # 3. 我建议改成 region: HongKong / ShangHai
+  # 4. 如果成都后续也有服务器，建议放到成都 agent 上采集
+  # ------------------------------------------------------------
+  - job_name: "dell_idrac"
+    scrape_interval: 90s
+    scrape_timeout: 60s
+
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/conf/prometheus_dell.yml
+        refresh_interval: 1m
+
+    metrics_path: /snmp
+
+    relabel_configs:
+      # 把 file_sd 里的目标地址作为 snmp_exporter 的 target 参数
+      - source_labels: ["__address__"]
+        target_label: __param_target
+
+      # 把真实设备 IP 保留到 instance
+      - source_labels: ["__param_target"]
+        target_label: instance
+
+      # Prometheus 实际访问本机 snmp_exporter
+      - target_label: __address__
+        replacement: 127.0.0.1:9116
+
+      # 从 file_sd labels 读取 module
+      - source_labels: ["module"]
+        target_label: __param_module
+
+      # 从 file_sd labels 读取 auth
+      - source_labels: ["auth"]
+        target_label: __param_auth
+
+
+  # ------------------------------------------------------------
+  # Huawei AC / AP 无线监控
+  # ------------------------------------------------------------
+  # 说明：
+  # 1. 目标在 prometheus_huawei_ac.yml
+  # 2. 目前包含 ShangHai / ChengDu / HongKong 三地 AC
+  # 3. 后续 ChengDu / HongKong 做 agent 后，建议从总部采集中移除这两地
+  # ------------------------------------------------------------
+  - job_name: 'snmp_huawei_ac'
+    scrape_interval: 45s
+    scrape_timeout: 30s
+
+    metrics_path: /snmp
+
+    params:
+      module: [huawei_airengine_9700]
+      auth: [public_v2]
+
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/conf/prometheus_huawei_ac.yml
+        refresh_interval: 1m
+
+    relabel_configs:
+      # 把 AC IP 传给 snmp_exporter
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      # 保留真实 AC IP 到 instance
+      - source_labels: [__param_target]
+        target_label: instance
+
+      # Prometheus 实际访问本机 snmp_exporter
+      - target_label: __address__
+        replacement: 127.0.0.1:9117
+
+    metric_relabel_configs:
+      # 用户名统一转小写，避免同一用户因大小写不同产生多条时序
+      - source_labels: [hwWlanStaUsername]
+        target_label: hwWlanStaUsername
+        regex: (.*)
+        replacement: $1
+        action: lowercase
+
+
+  # ------------------------------------------------------------
+  # 有线网络连通性：高频探测
+  # ------------------------------------------------------------
+  # 说明：
+  # 1. 目标来自 blackbox_targets.yml
+  # 2. 你现在的 blackbox_targets.yml 没有 region
+  # 3. 当前总部本地探测，先统一补 region="ShangHai"
+  # 4. 后续如果有 ChengDu/HongKong 连通性探测，建议放到各自 agent 上
+  # ------------------------------------------------------------
+  - job_name: 'blackbox_fast_modules'
+    scrape_interval: 20s
+    metrics_path: /probe
+
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/conf/blackbox_targets.yml
+        refresh_interval: 1m
+
+    relabel_configs:
+      # 只保留高频探测模块
+      - source_labels: [module]
+        regex: 'http_2xx|icmp|http_cloudflare'
+        action: keep
+
+      # 把探测目标变成 blackbox_exporter 的 target 参数
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      # 把原始探测目标保留到 instance
+      - source_labels: [__param_target]
+        target_label: instance
+
+      # 把 module 传给 blackbox_exporter
+      - source_labels: [module]
+        target_label: __param_module
+
+      # 标记网络类型
+      - target_label: net_type
+        replacement: 'wired'
+
+      # Prometheus 实际访问本机 blackbox_exporter
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
+
+  # ------------------------------------------------------------
+  # 有线网络连通性：低频探测
+  # ------------------------------------------------------------
+  - job_name: 'blackbox_slow_modules'
+    scrape_interval: 10m
+    metrics_path: /probe
+
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/conf/blackbox_targets.yml
+        refresh_interval: 1m
+
+    relabel_configs:
+      # 只保留低频模块
+      - source_labels: [module]
+        regex: 'http_2xx_fengjin'
+        action: keep
+
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - source_labels: [module]
+        target_label: __param_module
+
+      - target_label: net_type
+        replacement: 'wired'
+
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
+
+  # ------------------------------------------------------------
+  # 无线网络连通性：高频探测
+  # ------------------------------------------------------------
+  # 注意：
+  # 你原来的配置访问的是 172.16.28.161:9115
+  # 这代表无线探测可能依赖另一台 blackbox_exporter。
+  # 如果新服务器访问不到 172.16.28.161:9115，这个 job 会失败。
+  #
+  # 如果你不需要这两个 wifi-blackbox 任务，可以先整段注释掉。
+  # ------------------------------------------------------------
+  - job_name: 'wifi-blackbox_fast_modules'
+    scrape_interval: 20s
+    metrics_path: /probe
+
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/conf/blackbox_targets.yml
+        refresh_interval: 1m
+
+    relabel_configs:
+      - source_labels: [module]
+        regex: 'http_2xx|icmp|http_cloudflare'
+        action: keep
+
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - source_labels: [module]
+        target_label: __param_module
+
+      - target_label: net_type
+        replacement: 'wireless'
+
+      # 保留你原来的远端 blackbox_exporter 地址
+      - target_label: __address__
+        replacement: 172.16.28.161:9115
+
+
+  # ------------------------------------------------------------
+  # 无线网络连通性：低频探测
+  # ------------------------------------------------------------
+  - job_name: 'wifi-blackbox_slow_modules'
+    scrape_interval: 10m
+    metrics_path: /probe
+
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/conf/blackbox_targets.yml
+        refresh_interval: 1m
+
+    relabel_configs:
+      - source_labels: [module]
+        regex: 'http_2xx_fengjin'
+        action: keep
+
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - source_labels: [module]
+        target_label: __param_module
+
+      - target_label: net_type
+        replacement: 'wireless'
+
+      - target_label: __address__
+        replacement: 172.16.28.161:9115
